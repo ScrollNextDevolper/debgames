@@ -1,0 +1,53 @@
+name: Game submission
+description: Suggest an open source game for the DebGames catalog
+title: "Game submission: <name>"
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Game name
+      placeholder: e.g. Minetest
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      placeholder: One or two sentences about the game.
+    validations:
+      required: true
+  - type: dropdown
+    id: install_type
+    attributes:
+      label: How is it installed?
+      options:
+        - APT package (in Debian/Ubuntu repos)
+        - .deb file URL
+        - AppImage URL
+    validations:
+      required: true
+  - type: input
+    id: install_value
+    attributes:
+      label: Install value
+      description: The package name, or the full URL to the .deb / AppImage.
+      placeholder: e.g. minetest  OR  https://example.com/game.deb
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: This game is open source.
+          required: true
+        - label: It installs from a trusted, official source.
+          required: true
